@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محترف النجارة الذكي | Smart Carpentry Pro</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        wood: {
+                            50: '#fdf8f3',
+                            100: '#faeee1',
+                            200: '#f3d9be',
+                            300: '#e9be92',
+                            400: '#de9d62',
+                            500: '#d4813d',
+                            600: '#c5682e',
+                            700: '#a45027',
+                            800: '#834125',
+                            900: '#6a3621',
+                        },
+                        workshop: {
+                            bg: '#0f172a',
+                            card: '#1e293b',
+                            border: '#334155'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: #0b1120;
+            color: #f1f5f9;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4813d;
+        }
+        /* Print Styles */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .card-print {
+                background: white !important;
+                border: 1px solid #cbd5e1 !important;
+                color: black !important;
+                box-shadow: none !important;
+            }
+            .text-slate-100, .text-slate-200, .text-slate-300, .text-slate-400 {
+                color: #1e293b !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Sidebar Navigation -->
+    <aside class="no-print w-full lg:w-72 bg-slate-900 border-b lg:border-b-0 lg:border-l border-slate-800 flex-shrink-0 flex flex-col">
+        <div class="p-5 border-b border-slate-800 flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500 to-orange-700 flex items-center justify-center shadow-lg shadow-amber-900/30">
+                <i data-lucide="hammer" class="w-6 h-6 text-white"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-lg text-white leading-tight">محترف النجارة الذكي</h1>
+                <p class="text-xs text-amber-400 font-medium">حسابات دقيقة بالملي (mm)</p>
+            </div>
+        </div>
+
+        <nav class="p-3 flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-x-visible" id="sidebarNav">
+            <button onclick="switchTab('optimizer')" data-tab="optimizer" class="nav-btn active flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all whitespace-nowrap bg-amber-600/20 text-amber-400 border border-amber-500/30">
+                <i data-lucide="layout-grid" class="w-5 h-5"></i>
+                <span>تقطيع الألواح (2D)</span>
+            </button>
+            <button onclick="switchTab('cabinet')" data-tab="cabinet" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all whitespace-nowrap text-slate-300 hover:bg-slate-800 hover:text-white border border-transparent">
+                <i data-lucide="box" class="w-5 h-5"></i>
+                <span>حاسبة الخزائن والمطابخ</span>
+            </button>
+            <button onclick="switchTab('stairs')" data-tab="stairs" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all whitespace-nowrap text-slate-300 hover:bg-slate-800 hover:text-white border border-transparent">
+                <i data-lucide="trending-up" class="w-5 h-5"></i>
+                <span>حاسبة السلالم</span>
+            </button>
+            <button onclick="switchTab('pricing')" data-tab="pricing" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all whitespace-nowrap text-slate-300 hover:bg-slate-800 hover:text-white border border-transparent">
+                <i data-lucide="calculator" class="w-5 h-5"></i>
+                <span>التسعير والتكلفة (ج.م)</span>
+            </button>
+            <button onclick="switchTab('ai')" data-tab="ai" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all whitespace-nowrap text-slate-300 hover:bg-slate-800 hover:text-white border border-transparent">
+                <i data-lucide="sparkles" class="w-5 h-5 text-amber-400"></i>
+                <span>مساعد النجارة الذكي</span>
+            </button>
+        </nav>
+
+        <div class="hidden lg:block mt-auto p-4 m-3 rounded-xl bg-slate-800/60 border border-slate-700/60">
+            <div class="flex items-center gap-2 text-amber-400 text-xs font-bold mb-1">
+                <i data-lucide="ruler" class="w-4 h-4"></i>
+                <span>تنبيه الدقة</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">
+                جميع المقاسات والمدخلات في البرنامج بوحدة <strong>المليمتر (mm)</strong> لضمان أعلى دقة في الورشة.
+                <br><span class="text-slate-500">(1 سم = 10 مم)</span>
+            </p>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 p-4 md:p-6 lg:p-8 overflow-y-auto">
+        <!-- Toast Notification -->
+        <div id="toast" class="fixed bottom-5 left-5 z-50 hidden bg-emerald-600 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-2 font-semibold text-sm transition-all">
+            <i data-lucide="check-circle" class="w-5 h-5"></i>
+            <span id="toastMsg">تمت العملية بنجاح</span>
+        </div>
+
+        <!-- TAB 1: 2D SHEET CUT LIST OPTIMIZER -->
+        <section id="tab-optimizer" class="tab-content space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+                        <i data-lucide="layout-grid" class="w-6 h-6 text-amber-500"></i>
+                        حاسبة تقطيع الألواح (2D Nesting)
+                    </h2>
+                    <p class="text-sm text-slate-400 mt-1">توزيع ذكي للقطع على اللوح لتقليل الهالك مع حساب سمك سلاح المنشار (Kerf)</p>
+                </div>
+                <button onclick="window.print()" class="no-print flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl border border-slate-700 text-sm font-semibold transition">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span>طباعة مخطط التقطيع</span>
+                </button>
+            </div>
+
+            <!-- Sheet Settings -->
+            <div class="card-print bg-slate-800/80 border border-slate-700 rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">طول اللوح الأصلي (مم)</label>
+                    <input type="number" id="sheetHeight" value="2440" min="100" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:border-amber-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">عرض اللوح الأصلي (مم)</label>
+                    <input type="number" id="sheetWidth" value="1220" min="100" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:border-amber-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">سمك سلاح المنشار / Kerf (مم)</label>
+                    <input type="number" id="bladeKerf" value="4" min="0" step="0.5" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:border-amber-500 focus:outline-none">
+                </div>
+                <div class="flex items-end gap-2">
+                    <button onclick="setSheetPreset(1220, 2440)" class="flex-1 bg-slate-700 hover:bg-slate-600 text-xs font-semibold py-2.5 rounded-xl transition">1220×2440</button>
+                    <button onclick="setSheetPreset(1830, 3660)" class="flex-1 bg-slate-700 hover:bg-slate-600 text-xs font-semibold py-2.5 rounded-xl transition">1830×3660</button>
+                </div>
+            </div>
+
+            <!-- Add Pieces Table -->
+            <div class="card-print bg-slate-800/80 border border-slate-700 rounded-2xl p-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <h3 class="font-bold text-white text-base">القطع المطلوبة (بالمليمتر)</h3>
+                    <div class="no-print flex gap-2">
+                        <button onclick="addCutRow()" class="flex items-center gap-1.5 bg-amber-600 hover:bg-amber-500 text-white px-4 py-2 rounded-xl text-xs font-bold transition">
+                            <i data-lucide="plus" class="w-4 h-4"></i> إضافة قطعة
+                        </button>
+                        <button onclick="clearCutRows()" class="flex items-center gap-1.5 bg-rose-900/50 hover:bg-rose-800/70 text-rose-200 px-3 py-2 rounded-xl text-xs font-semibold border border-rose-700/40 transition">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i> مسح الكل
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-right">
+                        <thead class="text-xs text-slate-400 border-b border-slate-700">
+                            <tr>
+                                <th class="pb-3 px-2">اسم القطعة</th>
+                                <th class="pb-3 px-2">العرض (مم)</th>
+                                <th class="pb-3 px-2">الطول (مم)</th>
+                                <th class="pb-3 px-2">الكمية</th>
+                                <th class="pb-3 px-2 text-center">اتجاه العرق (منع التدوير)</th>
+                                <th class="pb-3 px-2 no-print text-center">حذف</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cutPiecesBody" class="divide-y divide-slate-700/50">
+                            <!-- Dynamic Rows -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="no-print mt-5 flex justify-end">
+                    <button onclick="runCutOptimizer()" class="flex items-center gap-2 bg-gradient-to-l from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white px-6 py-3 rounded-xl font-bold shadow-lg shadow-amber-900/30 transition">
+                        <i data-lucide="play" class="w-5 h-5"></i>
+                        <span>احسب ووزّع القطع على الألواح</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Summary KPIs -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="optimizerStats">
+                <div class="card-print bg-slate-800/80 border border-slate-700 rounded-2xl p-4">
+                    <p class="text-xs text-slate-400 mb-1">عدد الألواح المطلوبة</p>
+                    <p class="text-2xl font-extrabold text-amber-400" id="statSheets">0</p>
+                </div>
+                <div class="card-print bg-slate-800/80 border border-slate-700 rounded-2xl p-4">
+                    <p class="text-xs text-slate-400 mb-1">نسبة الاستفادة</p>
+                    <p class="text-2xl font-extrabold text-emerald-400" id="statUsed">0%</p>
+                </div>
+                <div class="card-print bg-slate-800/80 border border-slate-700 rounded-2xl p-4">
+                    <p class="text-xs text-slate-400 mb-1">نسبة الهالك</p>
+                    <p class="text-2xl font-extrabold text-rose-400" id="statWaste">0%</p>
+                </div>
+                <div class="card-print bg-slate-800/80 border border-slate-700 rounded-2xl p-4">
+                    <p class="text-xs text-slate-400 mb-1">إجمالي طول القطع (تقريبي)</p>
+                    <p class="text-2xl font-extrabold text-sky-400" id="statCutLen">0 م</p>
+                </div>
+            </div>
+
+            <!-- Visual Nesting Canvases -->
+            <div id="nestingOutput" class="space-y-6"></div>
+        </section>
+
+        <!-- TAB 2: CABINET & KITCHEN BOX CALCULATOR -->
+        <section id="tab-cabinet" class="tab-content hidden space-y-6">
+            <div>
+                <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+                    <i data-lucide="box" class="w-6 h-6 text-amber-500"></i>
+                    حاسبة الخزائن وعلب المطابخ
+                </h2>
+                <p class="text-sm text-slate-400 mt-1">احسب مقاسات التقطيع الدقيقة للجناب، القاعدة، الظهر، الرفوف والضلف مع خصم سمك الخشب وشريط الحرف</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Inputs -->
+                <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5 space-y-4">
+                    <h3 class="font-bold text-amber-400 text-sm border-b border-slate-700 pb-2">مقاسات العلبة الخارجية (مم)</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">العرض الكلي (مم)</label>
+                            <input type="number" id="cabWidth" value="800" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">الارتفاع الكلي (مم)</label>
+                            <input type="number" id="cabHeight" value="720" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">العمق الكلي (مم)</label>
+                            <input type="number" id="cabDepth" value="560" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">سمك الخشب (مم)</label>
+                            <select id="cabBoardThick" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                                <option value="16">16 مم</option>
+                                <option value="18" selected>18 مم</option>
+                                <option value="22">22 مم</option>
+                                <option value="25">25 مم</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">سمك الظهر (مم)</label>
+                            <select id="cabBackThick" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                                <option value="3">3 مم (HDF)</option>
+                                <option value="6" selected>6 مم</option>
+                                <option value="8">8 مم</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">عدد الرفوف</label>
+                            <input type="number" id="cabShelves" value="2" min="0" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">عدد الضلف</label>
+                            <input type="number" id="cabDoors" value="2" min="0" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">خلوص الضلفة (مم)</label>
+                            <input type="number" id="cabDoorGap" value="3" min="0" step="0.5" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-xs text-slate-300 mb-1">سمك شريط الحرف / PVC للضلف (مم)</label>
+                            <select id="cabEdgeThick" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                                <option value="0">بدون خصم شريط</option>
+                                <option value="0.4">0.4 مم (خفيف)</option>
+                                <option value="1">1 مم</option>
+                                <option value="2" selected>2 مم (سميك)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button onclick="calculateCabinet()" class="w-full bg-amber-600 hover:bg-amber-500 text-white py-3 rounded-xl font-bold transition flex items-center justify-center gap-2">
+                        <i data-lucide="calculator" class="w-4 h-4"></i> احسب المقاسات بالملي
+                    </button>
+                </div>
+
+                <!-- Output Cut List -->
+                <div class="lg:col-span-2 bg-slate-800/80 border border-slate-700 rounded-2xl p-5 flex flex-col">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <h3 class="font-bold text-white text-base">قائمة التقطيع المحسوبة (بالمليمتر)</h3>
+                        <button onclick="sendCabinetToOptimizer()" class="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl text-xs font-bold transition">
+                            <i data-lucide="send" class="w-4 h-4"></i> إرسال لحاسبة تقطيع الألواح
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto flex-1">
+                        <table class="w-full text-sm text-right">
+                            <thead class="text-xs text-slate-400 border-b border-slate-700">
+                                <tr>
+                                    <th class="pb-3 px-2">القطعة</th>
+                                    <th class="pb-3 px-2">الطول (مم)</th>
+                                    <th class="pb-3 px-2">العرض (مم)</th>
+                                    <th class="pb-3 px-2">الكمية</th>
+                                    <th class="pb-3 px-2">ملاحظات فنية</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cabinetResultBody" class="divide-y divide-slate-700/50">
+                                <!-- Filled by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: STAIRCASE CALCULATOR -->
+        <section id="tab-stairs" class="tab-content hidden space-y-6">
+            <div>
+                <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+                    <i data-lucide="trending-up" class="w-6 h-6 text-amber-500"></i>
+                    حاسبة السلالم الخشبية
+                </h2>
+                <p class="text-sm text-slate-400 mt-1">حساب القائم والنائم وزاوية الميل وقاعدة بلونديل للراحة مع رسم جانبي بالمليمتر</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5 space-y-4">
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">الارتفاع الكلي للسلّم (مم)</label>
+                        <input type="number" id="stairRise" value="3000" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">المسافة الأفقية المتاحة (مم)</label>
+                        <input type="number" id="stairRun" value="4200" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">عرض السلم (مم)</label>
+                        <input type="number" id="stairWidth" value="1000" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">أقصى ارتفاع مفضل للقائم (مم)</label>
+                        <input type="number" id="stairMaxRiser" value="175" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-white">
+                    </div>
+                    <button onclick="calculateStairs()" class="w-full bg-amber-600 hover:bg-amber-500 text-white py-3 rounded-xl font-bold transition">
+                        احسب أبعاد السلم
+                    </button>
+                </div>
+
+                <div class="lg:col-span-2 bg-slate-800/80 border border-slate-700 rounded-2xl p-5 space-y-5">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="stairStats">
+                        <!-- Filled by JS -->
+                    </div>
+                    <div id="stairComfortBadge" class="p-3 rounded-xl text-sm font-semibold border"></div>
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-4 overflow-x-auto">
+                        <svg id="stairSvg" viewBox="0 0 600 320" class="w-full h-64"></svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: JOB COST & QUOTE ESTIMATOR -->
+        <section id="tab-pricing" class="tab-content hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+                        <i data-lucide="calculator" class="w-6 h-6 text-amber-500"></i>
+                        حاسبة التسعير والتكلفة (ج.م)
+                    </h2>
+                    <p class="text-sm text-slate-400 mt-1">حساب تكلفة الخامات والمصنعية وهامش الربح وإصدار عرض سعر للعميل</p>
+                </div>
+                <button onclick="window.print()" class="no-print flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl border border-slate-700 text-sm font-semibold transition">
+                    <i data-lucide="printer" class="w-4 h-4"></i> طباعة عرض السعر
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="card-print bg-slate-800/80 border border-slate-700 rounded-2xl p-5 space-y-4">
+                    <h3 class="font-bold text-amber-400 text-sm border-b border-slate-700 pb-2">بيانات التكلفة</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">اسم العميل / المشروع</label>
+                            <input type="text" id="quoteClient" value="مطبخ مودرن" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">عدد الألواح</label>
+                            <input type="number" id="priceSheets" value="4" min="0" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">سعر اللوح الواحد (ج.م)</label>
+                            <input type="number" id="pricePerSheet" value="1850" min="0" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">أمتار شريط الحرف (PVC)</label>
+                            <input type="number" id="priceEdgeMeters" value="40" min="0" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">سعر متر الشريط شامل اللزق</label>
+                            <input type="number" id="pricePerEdge" value="15" min="0" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">إكسسوارات (مفصلات/مقابض)</label>
+                            <input type="number" id="priceHardware" value="1200" min="0" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">مصنعية الورشة (ج.م)</label>
+                            <input type="number" id="priceLabor" value="3000" min="0" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1">نقل وتركيب (ج.م)</label>
+                            <input type="number" id="priceTransport" value="800" min="0" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-xs text-slate-300 mb-1">نسبة هامش الربح (%)</label>
+                            <input type="number" id="priceMargin" value="25" min="0" max="200" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                        </div>
+                    </div>
+                    <button onclick="calculatePricing()" class="no-print w-full bg-amber-600 hover:bg-amber-500 text-white py-3 rounded-xl font-bold transition">
+                        تحديث عرض السعر
+                    </button>
+                </div>
+
+                <div class="card-print bg-slate-800/80 border border-slate-700 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-slate-700 pb-4 mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-white">ملخص عرض السعر</h3>
+                                <p class="text-xs text-slate-400" id="quoteClientDisplay">العميل: مطبخ مودرن</p>
+                            </div>
+                            <span class="bg-amber-500/20 text-amber-400 px-3 py-1 rounded-full text-xs font-bold">ج.م (EGP)</span>
+                        </div>
+
+                        <div class="space-y-3 text-sm" id="quoteBreakdown">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-700 space-y-3">
+                        <div class="flex justify-between items-center text-slate-300">
+                            <span>إجمالي التكلفة الفعلية:</span>
+                            <span class="font-bold" id="quoteTotalCost">0 ج.م</span>
+                        </div>
+                        <div class="flex justify-between items-center text-emerald-400">
+                            <span>صافي الربح المتوقع:</span>
+                            <span class="font-bold" id="quoteProfit">0 ج.م</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-amber-600/20 border border-amber-500/40 p-4 rounded-xl">
+                            <span class="font-bold text-white text-base">السعر النهائي المقترح للعميل:</span>
+                            <span class="font-extrabold text-amber-400 text-2xl" id="quoteFinalPrice">0 ج.م</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: AI CARPENTRY ASSISTANT -->
+        <section id="tab-ai" class="tab-content hidden space-y-4">
+            <div>
+                <h2 class="text-2xl font-bold text-white flex items-center gap-2">
+                    <i data-lucide="sparkles" class="w-6 h-6 text-amber-400"></i>
+                    مساعد النجارة الذكي (AI)
+                </h2>
+                <p class="text-sm text-slate-400 mt-1">اوصف أي قطعة أثاث بالعامية أو الفصحى وهيرد عليك بالمقاسات الدقيقة بالمليمتر والنصائح الفنية</p>
+            </div>
+
+            <!-- Quick Prompts -->
+            <div class="flex flex-wrap gap-2">
+                <button onclick="setQuickPrompt('عاوز أعمل دولاب عرض 2000 مم في ارتفاع 2200 مم وعمق 600 مم بـ 3 ضلف جرار، إيه مقاسات التقطيع بالملي؟')" class="text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 px-3 py-2 rounded-xl transition">دولاب جرار 200×220 سم</button>
+                <button onclick="setQuickPrompt('إزاي أحسب مقاسات وحدة حوض مطبخ 900 مم عرض بعلبة 18 مم كونتر؟')" class="text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 px-3 py-2 rounded-xl transition">وحدة حوض مطبخ 90 سم</button>
+                <button onclick="setQuickPrompt('عاوز أفضل أنواع المفصلات والمجاري للمطابخ المودرن في السوق المصري؟')" class="text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 px-3 py-2 rounded-xl transition">ترشيح إكسسوارات</button>
+            </div>
+
+            <!-- Chat Window -->
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl flex flex-col h-[500px]">
+                <div id="aiMessages" class="flex-1 p-5 overflow-y-auto space-y-4">
+                    <div class="flex gap-3">
+                        <div class="w-8 h-8 rounded-full bg-amber-600 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="bot" class="w-4 h-4 text-white"></i>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-700 rounded-2xl rounded-tr-none p-4 text-sm text-slate-200 leading-relaxed max-w-2xl">
+                            أهلاً بك يا أسطى! أنا مساعدك الذكي للنجارة. ابعتلي مقاسات أي دولاب، مطبخ، سرير، أو ترابيزة وهحسبلك التقطيع بالملي مع خصم سمك الخشب والخلوصات.
+                        </div>
+                    </div>
+                </div>
+
+                <form onsubmit="handleAiSubmit(event)" class="p-4 border-t border-slate-700 flex gap-2">
+                    <input type="text" id="aiInput" placeholder="اكتب سؤالك هنا... (مثلاً: دولاب 160×210 ضلفتين)" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:border-amber-500 focus:outline-none">
+                    <button type="submit" id="aiSendBtn" class="bg-amber-600 hover:bg-amber-500 text-white px-5 py-3 rounded-xl font-bold text-sm transition flex items-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>إرسال</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Global state for sharing data between modules
+        let lastCabinetPieces = [];
+        let lastTotalSheets = 0;
+
+        // Utility: Show Toast
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        // Tab Navigation
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-amber-600/20', 'text-amber-400', 'border-amber-500/30');
+                btn.classList.add('text-slate-300', 'border-transparent');
+            });
+            const activeBtn = document.querySelector(`[data-tab="${tabId}"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-amber-600/20', 'text-amber-400', 'border-amber-500/30');
+                activeBtn.classList.remove('text-slate-300', 'border-transparent');
+            }
+            if (tabId === 'pricing' && lastTotalSheets > 0) {
+                document.getElementById('priceSheets').value = lastTotalSheets;
+                calculatePricing();
+            }
+        }
+
+        // ============================
+        // 1. 2D CUT LIST OPTIMIZER
+        // ============================
+        function setSheetPreset(w, h) {
+            document.getElementById('sheetWidth').value = w;
+            document.getElementById('sheetHeight').value = h;
+            showToast(`تم ضبط مقاس اللوح: ${w} × ${h} مم`);
+        }
+
+        function addCutRow(name = '', w = '', h = '', qty = 1, grain = false) {
+            const tbody = document.getElementById('cutPiecesBody');
+            const tr = document.createElement('tr');
+            tr.className = 'cut-row hover:bg-slate-700/20';
+            tr.innerHTML = `
+                <td class="py-2.5 px-2"><input type="text" class="p-name w-full min-w-[120px] bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-xs" value="${name}" placeholder="مثال: جنب"></td>
+                <td class="py-2.5 px-2"><input type="number" class="p-width w-24 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-xs" value="${w}" min="1" placeholder="مم"></td>
+                <td class="py-2.5 px-2"><input type="number" class="p-height w-24 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-xs" value="${h}" min="1" placeholder="مم"></td>
+                <td class="py-2.5 px-2"><input type="number" class="p-qty w-16 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-xs" value="${qty}" min="1"></td>
+                <td class="py-2.5 px-2 text-center"><input type="checkbox" class="p-grain w-4 h-4 accent-amber-500 rounded" ${grain ? 'checked' : ''}></td>
+                <td class="py-2.5 px-2 no-print text-center">
+                    <button onclick="this.closest('tr').remove()" class="text-rose-400 hover:text-rose-300 p-1"><i data-lucide="x" class="w-4 h-4"></i></button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+            lucide.createIcons();
+        }
+
+        function clearCutRows() {
+            document.getElementById('cutPiecesBody').innerHTML = '';
+        }
+
+        // Shelf-based 2D Nesting Algorithm (with Kerf & optional rotation)
+        function runCutOptimizer() {
+            const sheetW = parseFloat(document.getElementById('sheetWidth').value) || 1220;
+            const sheetH = parseFloat(document.getElementById('sheetHeight').value) || 2440;
+            const kerf = parseFloat(document.getElementById('bladeKerf').value) || 0;
+
+            const rows = document.querySelectorAll('.cut-row');
+            let items = [];
+            rows.forEach((row, idx) => {
+                const name = row.querySelector('.p-name').value || `قطعة ${idx + 1}`;
+                const w = parseFloat(row.querySelector('.p-width').value);
+                const h = parseFloat(row.querySelector('.p-height').value);
+                const qty = parseInt(row.querySelector('.p-qty').value) || 0;
+                const grain = row.querySelector('.p-grain').checked;
+                if (w > 0 && h > 0 && qty > 0) {
+                    for (let i = 0; i < qty; i++) {
+                        items.push({ name, w, h, grain });
+                    }
+                }
+            });
+
+            if (items.length === 0) {
+                showToast('أضف قطعة واحدة على الأقل');
+                return;
+            }
+
+            // Sort descending by height (then width) for better shelf packing
+            items.sort((a, b) => Math.max(b.h, b.w) - Math.max(a.h, a.w));
+
+            let sheets = [];
+            let totalPieceArea = 0;
+            let totalCutLength = 0;
+
+            const colors = ['#d97706', '#0284c7', '#059669', '#7c3aed', '#e11d48', '#ca8a04', '#0d9488'];
+
+            items.forEach((item, index) => {
+                totalPieceArea += item.w * item.h;
+                totalCutLength += (item.w + item.h);
+
+                let placed = false;
+                for (let s of sheets) {
+                    if (tryPlaceInSheet(s, item, sheetW, sheetH, kerf, colors[index % colors.length])) {
+                        placed = true;
+                        break;
+                    }
+                }
+                if (!placed) {
+                    const newSheet = { shelves: [], pieces: [] };
+                    if (!tryPlaceInSheet(newSheet, item, sheetW, sheetH, kerf, colors[index % colors.length])) {
+                        // Item larger than sheet
+                        newSheet.pieces.push({ x: 0, y: 0, w: item.w, h: item.h, name: item.name + ' (أكبر من اللوح!)', color: '#dc2626' });
+                    }
+                    sheets.push(newSheet);
+                }
+            });
+
+            lastTotalSheets = sheets.length;
+            const totalSheetArea = sheets.length * sheetW * sheetH;
+            const usedPct = totalSheetArea > 0 ? ((totalPieceArea / totalSheetArea) * 100).toFixed(1) : 0;
+            const wastePct = (100 - usedPct).toFixed(1);
+
+            document.getElementById('statSheets').innerText = sheets.length;
+            document.getElementById('statUsed').innerText = usedPct + '%';
+            document.getElementById('statWaste').innerText = wastePct + '%';
+            document.getElementById('statCutLen').innerText = (totalCutLength / 1000).toFixed(1) + ' م';
+
+            renderSheets(sheets, sheetW, sheetH);
+            showToast(`تم توزيع ${items.length} قطعة على ${sheets.length} لوح بنجاح`);
+        }
+
+        function tryPlaceInSheet(sheet, item, sheetW, sheetH, kerf, color) {
+            const orientations = item.grain ? [{ w: item.w, h: item.h }] : [
+                { w: item.w, h: item.h },
+                { w: item.h, h: item.w }
+            ];
+
+            for (let o of orientations) {
+                if (o.w > sheetW || o.h > sheetH) continue;
+
+                // Try existing shelves
+                for (let shelf of sheet.shelves) {
+                    if (o.h <= shelf.height && shelf.x + o.w <= sheetW) {
+                        sheet.pieces.push({ x: shelf.x, y: shelf.y, w: o.w, h: o.h, name: item.name, color });
+                        shelf.x += o.w + kerf;
+                        return true;
+                    }
+                }
+
+                // Create new shelf
+                const currentY = sheet.shelves.length === 0 ? 0 : sheet.shelves[sheet.shelves.length - 1].y + sheet.shelves[sheet.shelves.length - 1].height + kerf;
+                if (currentY + o.h <= sheetH) {
+                    const newShelf = { y: currentY, height: o.h, x: o.w + kerf };
+                    sheet.shelves.push(newShelf);
+                    sheet.pieces.push({ x: 0, y: currentY, w: o.w, h: o.h, name: item.name, color });
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        function renderSheets(sheets, sheetW, sheetH) {
+            const container = document.getElementById('nestingOutput');
+            container.innerHTML = '';
+
+            sheets.forEach((sheet, idx) => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'card-print bg-slate-800/80 border border-slate-700 rounded-2xl p-4';
+                wrapper.innerHTML = `
+                    <div class="flex justify-between items-center mb-3">
+                        <h4 class="font-bold text-amber-400 text-sm">لوح رقم ${idx + 1} (${sheetW} × ${sheetH} مم)</h4>
+                        <span class="text-xs text-slate-400">${sheet.pieces.length} قطعة</span>
+                    </div>
+                    <div class="overflow-x-auto bg-slate-900 p-3 rounded-xl border border-slate-700">
+                        <canvas id="sheetCanvas-${idx}" class="mx-auto rounded"></canvas>
+                    </div>
+                `;
+                container.appendChild(wrapper);
+
+                const canvas = document.getElementById(`sheetCanvas-${idx}`);
+                const maxDisplayW = Math.min(820, window.innerWidth - 80);
+                const scale = Math.min(maxDisplayW / sheetW, 420 / sheetH);
+
+                canvas.width = sheetW * scale;
+                canvas.height = sheetH * scale;
+                const ctx = canvas.getContext('2d');
+
+                // Sheet Background
+                ctx.fillStyle = '#1e293b';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.strokeStyle = '#475569';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(0, 0, canvas.width, canvas.height);
+
+                // Draw pieces
+                sheet.pieces.forEach(p => {
+                    const px = p.x * scale;
+                    const py = p.y * scale;
+                    const pw = p.w * scale;
+                    const ph = p.h * scale;
+
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = 0.85;
+                    ctx.fillRect(px, py, pw, ph);
+                    ctx.globalAlpha = 1;
+
+                    ctx.strokeStyle = '#0f172a';
+                    ctx.lineWidth = 1.5;
+                    ctx.strokeRect(px, py, pw, ph);
+
+                    // Labels
+                    if (pw > 38 && ph > 24) {
+                        ctx.fillStyle = '#ffffff';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.font = 'bold 11px Cairo, sans-serif';
+                        ctx.fillText(p.name, px + pw / 2, py + ph / 2 - 7);
+                        ctx.font = '10px Cairo, sans-serif';
+                        ctx.fillText(`${p.w}×${p.h}`, px + pw / 2, py + ph / 2 + 8);
+                    }
+                });
+            });
+        }
+
+        // ============================
+        // 2. CABINET CALCULATOR
+        // ============================
+        function calculateCabinet() {
+            const W = parseFloat(document.getElementById('cabWidth').value) || 0;
+            const H = parseFloat(document.getElementById('cabHeight').value) || 0;
+            const D = parseFloat(document.getElementById('cabDepth').value) || 0;
+            const T = parseFloat(document.getElementById('cabBoardThick').value) || 18;
+            const B = parseFloat(document.getElementById('cabBackThick').value) || 6;
+            const shelves = parseInt(document.getElementById('cabShelves').value) || 0;
+            const doors = parseInt(document.getElementById('cabDoors').value) || 0;
+            const gap = parseFloat(document.getElementById('cabDoorGap').value) || 3;
+            const edge = parseFloat(document.getElementById('cabEdgeThick').value) || 0;
+
+            const innerW = W - 2 * T;
+            const pieces = [
+                { name: 'جنب العلبة', h: H, w: D, qty: 2, note: 'ارتفاع كامل' },
+                { name: 'قاعدة وقرصة', h: innerW, w: D, qty: 2, note: 'داخل الجناب' },
+                { name: 'ظهر العلبة', h: H - 2 * T + 16, w: innerW + 16, qty: 1, note: `سمك ${B} مم (مجري/تثبيت)` },
+            ];
+
+            if (shelves > 0) {
+                pieces.push({ name: 'رف داخلي', h: innerW - 2, w: D - 20, qty: shelves, note: 'خصم 2 مم للخلوص و20 مم من الأمام' });
+            }
+
+            if (doors > 0) {
+                const doorW = ((W - (doors + 1) * gap) / doors) - (edge * 2);
+                const doorH = (H - gap * 2) - (edge * 2);
+                pieces.push({ name: 'ضلفة خارجية', h: Number(doorH.toFixed(1)), w: Number(doorW.toFixed(1)), qty: doors, note: `خصم خلوص ${gap} مم وشريط ${edge} مم` });
+            }
+
+            lastCabinetPieces = pieces;
+            const tbody = document.getElementById('cabinetResultBody');
+            tbody.innerHTML = pieces.map(p => `
+                <tr class="hover:bg-slate-700/20">
+                    <td class="py-3 px-2 font-bold text-amber-300">${p.name}</td>
+                    <td class="py-3 px-2 font-mono text-white">${p.h}</td>
+                    <td class="py-3 px-2 font-mono text-white">${p.w}</td>
+                    <td class="py-3 px-2">${p.qty}</td>
+                    <td class="py-3 px-2 text-xs text-slate-400">${p.note}</td>
+                </tr>
+            `).join('');
+        }
+
+        function sendCabinetToOptimizer() {
+            if (lastCabinetPieces.length === 0) calculateCabinet();
+            clearCutRows();
+            lastCabinetPieces.forEach(p => addCutRow(p.name, p.w, p.h, p.qty, false));
+            switchTab('optimizer');
+            runCutOptimizer();
+        }
+
+        // ============================
+        // 3. STAIRCASE CALCULATOR
+        // ============================
+        function calculateStairs() {
+            const totalRise = parseFloat(document.getElementById('stairRise').value) || 3000;
+            const totalRun = parseFloat(document.getElementById('stairRun').value) || 4200;
+            const maxRiser = parseFloat(document.getElementById('stairMaxRiser').value) || 175;
+
+            const steps = Math.ceil(totalRise / maxRiser);
+            const riser = totalRise / steps;
+            const tread = totalRun / (steps - 1);
+            const angle = (Math.atan(riser / tread) * 180) / Math.PI;
+            const stringerLen = Math.sqrt(totalRise * totalRise + totalRun * totalRun);
+            const blondel = (2 * riser) + tread;
+
+            document.getElementById('stairStats').innerHTML = `
+                <div class="bg-slate-900 border border-slate-700 p-3 rounded-xl">
+                    <p class="text-[11px] text-slate-400">عدد الدرجات</p>
+                    <p class="text-xl font-bold text-amber-400">${steps}</p>
+                </div>
+                <div class="bg-slate-900 border border-slate-700 p-3 rounded-xl">
+                    <p class="text-[11px] text-slate-400">القائم (Riser)</p>
+                    <p class="text-xl font-bold text-white">${riser.toFixed(1)} مم</p>
+                </div>
+                <div class="bg-slate-900 border border-slate-700 p-3 rounded-xl">
+                    <p class="text-[11px] text-slate-400">النائم (Tread)</p>
+                    <p class="text-xl font-bold text-white">${tread.toFixed(1)} مم</p>
+                </div>
+                <div class="bg-slate-900 border border-slate-700 p-3 rounded-xl">
+                    <p class="text-[11px] text-slate-400">زاوية الميل</p>
+                    <p class="text-xl font-bold text-sky-400">${angle.toFixed(1)}°</p>
+                </div>
+            `;
+
+            const badge = document.getElementById('stairComfortBadge');
+            if (blondel >= 600 && blondel <= 650) {
+                badge.className = 'p-3 rounded-xl text-xs font-semibold border bg-emerald-900/30 border-emerald-500/40 text-emerald-300';
+                badge.innerText = `قاعدة بلونديل (2×القائم + النائم) = ${blondel.toFixed(0)} مم — ممتاز ومريح جداً للصعود! (المثالي 600 إلى 650 مم)`;
+            } else {
+                badge.className = 'p-3 rounded-xl text-xs font-semibold border bg-amber-900/30 border-amber-500/40 text-amber-300';
+                badge.innerText = `قاعدة بلونديل = ${blondel.toFixed(0)} مم — خارج النطاق المثالي (600-650 مم). يُنصح بتعديل المسافة الأفقية أو أقصى قائم.`;
+            }
+
+            // Draw SVG side-view
+            const svg = document.getElementById('stairSvg');
+            const pad = 40;
+            const scale = Math.min((520) / totalRun, (240) / totalRise);
+            let d = `M ${pad} ${280}`;
+            for (let i = 0; i < steps; i++) {
+                const y = 280 - (i + 1) * riser * scale;
+                const x = pad + i * tread * scale;
+                const nextX = pad + (i + 1) * tread * scale;
+                d += ` L ${x} ${y}`;
+                if (i < steps - 1) d += ` L ${nextX} ${y}`;
+            }
+            d += ` L ${pad + totalRun * scale} 280 Z`;
+
+            svg.innerHTML = `
+                <path d="${d}" fill="rgba(217, 119, 6, 0.25)" stroke="#f59e0b" stroke-width="2.5" />
+                <text x="${pad + (totalRun * scale) / 2}" y="305" fill="#94a3b8" font-size="12" text-anchor="middle">المسافة الأفقية: ${totalRun} مم</text>
+                <text x="15" y="${280 - (totalRise * scale) / 2}" fill="#94a3b8" font-size="12" text-anchor="middle" transform="rotate(-90 15 ${280 - (totalRise * scale) / 2})">الارتفاع: ${totalRise} مم</text>
+                <text x="${pad + 80}" y="30" fill="#38bdf8" font-size="12">طول الوتر (Stringer): ${(stringerLen / 1000).toFixed(2)} م</text>
+            `;
+        }
+
+        // ============================
+        // 4. PRICING CALCULATOR
+        // ============================
+        function calculatePricing() {
+            const client = document.getElementById('quoteClient').value || 'عميل';
+            const sheets = parseFloat(document.getElementById('priceSheets').value) || 0;
+            const pSheet = parseFloat(document.getElementById('pricePerSheet').value) || 0;
+            const edgeM = parseFloat(document.getElementById('priceEdgeMeters').value) || 0;
+            const pEdge = parseFloat(document.getElementById('pricePerEdge').value) || 0;
+            const hardware = parseFloat(document.getElementById('priceHardware').value) || 0;
+            const labor = parseFloat(document.getElementById('priceLabor').value) || 0;
+            const transport = parseFloat(document.getElementById('priceTransport').value) || 0;
+            const margin = parseFloat(document.getElementById('priceMargin').value) || 0;
+
+            const sheetTotal = sheets * pSheet;
+            const edgeTotal = edgeM * pEdge;
+            const totalCost = sheetTotal + edgeTotal + hardware + labor + transport;
+            const profit = totalCost * (margin / 100);
+            const finalPrice = totalCost + profit;
+
+            document.getElementById('quoteClientDisplay').innerText = `المشروع / العميل: ${client}`;
+            document.getElementById('quoteBreakdown').innerHTML = `
+                <div class="flex justify-between py-1.5 border-b border-slate-700/50"><span>تكلفة الألواح (${sheets} × ${pSheet})</span><span class="font-mono">${sheetTotal.toLocaleString()} ج.م</span></div>
+                <div class="flex justify-between py-1.5 border-b border-slate-700/50"><span>شريط الحرف (${edgeM} م × ${pEdge})</span><span class="font-mono">${edgeTotal.toLocaleString()} ج.م</span></div>
+                <div class="flex justify-between py-1.5 border-b border-slate-700/50"><span>إكسسوارات وخردوات</span><span class="font-mono">${hardware.toLocaleString()} ج.م</span></div>
+                <div class="flex justify-between py-1.5 border-b border-slate-700/50"><span>مصنعية الورشة</span><span class="font-mono">${labor.toLocaleString()} ج.م</span></div>
+                <div class="flex justify-between py-1.5 border-b border-slate-700/50"><span>نقل وتركيب</span><span class="font-mono">${transport.toLocaleString()} ج.م</span></div>
+            `;
+            document.getElementById('quoteTotalCost').innerText = `${totalCost.toLocaleString()} ج.م`;
+            document.getElementById('quoteProfit').innerText = `${Math.round(profit).toLocaleString()} ج.م (${margin}%)`;
+            document.getElementById('quoteFinalPrice').innerText = `${Math.round(finalPrice).toLocaleString()} ج.م`;
+        }
+
+        // ============================
+        // 5. AI CARPENTRY ASSISTANT
+        // ============================
+        function setQuickPrompt(text) {
+            document.getElementById('aiInput').value = text;
+            document.getElementById('aiInput').focus();
+        }
+
+        function appendChatMessage(role, text) {
+            const box = document.getElementById('aiMessages');
+            const div = document.createElement('div');
+            div.className = 'flex gap-3 ' + (role === 'user' ? 'justify-end' : '');
+            const formatted = text.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+            if (role === 'user') {
+                div.innerHTML = `<div class="bg-amber-600/20 border border-amber-500/40 rounded-2xl rounded-tl-none p-4 text-sm text-white max-w-2xl leading-relaxed">${formatted}</div>`;
+            } else {
+                div.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-amber-600 flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="bot" class="w-4 h-4 text-white"></i>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-700 rounded-2xl rounded-tr-none p-4 text-sm text-slate-200 max-w-2xl leading-relaxed">${formatted}</div>
+                `;
+            }
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+            lucide.createIcons();
+        }
+
+        async function handleAiSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('aiInput');
+            const btn = document.getElementById('aiSendBtn');
+            const prompt = input.value.trim();
+            if (!prompt) return;
+
+            appendChatMessage('user', prompt);
+            input.value = '';
+            btn.disabled = true;
+            btn.innerHTML = '<span>جاري الحساب...</span>';
+
+            try {
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const systemPrompt = "أنت مهندس نجارة وتصميم أثاث خبير في السوق المصري. أجب باللغة العربية الواضحة، وقدّم دائماً حسابات التقطيع الدقيقة بالمليمتر (mm) مع ذكر خصم سمك الخشب (18 مم أو 16 مم) والخلوصات المناسبة والإكسسوارات المقترحة بشكل منظم ومختصر.";
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] }
+                    })
+                });
+                const result = await response.json();
+                const reply = result?.candidates?.[0]?.content?.parts?.[0]?.text || 'عذراً، لم أتمكن من الحصول على رد. حاول مرة أخرى.';
+                appendChatMessage('assistant', reply);
+            } catch (err) {
+                appendChatMessage('assistant', 'حدث خطأ أثناء الاتصال بالمساعد الذكي. تأكد من الاتصال بالإنترنت وحاول مرة أخرى.');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i><span>إرسال</span>';
+                lucide.createIcons();
+            }
+        }
+
+        // Initial defaults on load
+        window.onload = function () {
+            addCutRow('جنب دولاب', 560, 720, 2, true);
+            addCutRow('قاعدة وقرصة', 560, 764, 2, true);
+            addCutRow('رف داخلي', 540, 762, 2, false);
+            addCutRow('ضلفة', 394, 710, 2, true);
+            runCutOptimizer();
+            calculateCabinet();
+            calculateStairs();
+            calculatePricing();
+        };
+    </script>
+</body>
+</html>
